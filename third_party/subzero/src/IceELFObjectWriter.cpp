@@ -342,8 +342,8 @@ void ELFObjectWriter::writeDataOfType(SectionType ST,
                                       bool IsPIC) {
   if (Vars.empty())
     return;
-  ELFDataSection *Section;
-  ELFRelocationSection *RelSection;
+  ELFDataSection *Section = nullptr;
+  ELFRelocationSection *RelSection = nullptr;
   Elf64_Xword ShAddralign = 1;
   for (VariableDeclaration *Var : Vars) {
     Elf64_Xword Align = Var->getAlignment();
